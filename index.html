@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light" data-line="umbanda">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pontos de Gira</title>
+  <meta name="description" content="Acervo digital de pontos cantados de Umbanda: busque por título ou trecho da letra, navegue por orixás e guias.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232C4A30'/%3E%3Cpath d='M11 6q14 10 0 20M11 6v20M4 16h23M27 16l-4-3M27 16l-4 3' fill='none' stroke='%23C9E0A4' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M22 5c3.5 1.6 4.4 4.4 1.6 6.6-3.4-1.5-4.2-4.3-1.6-6.6Z' fill='%238FB863'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Aplica tema e linha antes da primeira pintura (evita piscar). */
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('pg:theme'));
+        var dark = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = t || (dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+<!-- ============ Ícones (sprite) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-3.6 3.9-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.7 9.5 5 12 6.8c2.5-1.8 5.5-2.1 8-1.3v13c-2.5-.8-5.5-.5-8 1.3-2.5-1.8-5.5-2.1-8-1.3Z"/><path d="M12 6.8v13"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4ZM17.5 6.5h.01"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><path d="m3 15 4-8 4 8M4 13h6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <!-- Pontos riscados: estrela de seis pontas e tridente -->
+    <symbol id="s-estrela" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="25" stroke-dasharray="1 3"/><path d="M24 12q22 20 0 40M24 12v40"/><path d="M9 32h46M55 32l-7-5M55 32l-7 5M9 32l-4-4M9 32l-4 4"/><path d="M38 14c7 3 9 9 3 13-7-3-8-9-3-13ZM38 50c7-3 9-9 3-13-7 3-8 9-3 13Z"/></symbol>
+    <symbol id="s-tridente" viewBox="0 0 64 64"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="25" stroke-dasharray="1 3"/><path d="M24 12q22 20 0 40M24 12v40"/><path d="M9 32h46M55 32l-7-5M55 32l-7 5M9 32l-4-4M9 32l-4 4"/><path d="M38 14c7 3 9 9 3 13-7-3-8-9-3-13ZM38 50c7-3 9-9 3-13-7 3-8 9-3 13Z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="app">
+
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Categorias">
+    <div class="sidebar__head">
+      <a class="brand brand--side" href="#/" aria-label="Pontos de Gira, início">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9"/>
+          <path d="M11 6q14 10 0 20M11 6v20" fill="none" stroke="#C9E0A4" stroke-width="1.5" stroke-linecap="round"/><path d="M4 16h23M27 16l-4-3M27 16l-4 3" fill="none" stroke="#C9E0A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 5c3.5 1.6 4.4 4.4 1.6 6.6-3.4-1.5-4.2-4.3-1.6-6.6Z" fill="#8FB863"/>
+        </svg>
+        <span class="brand__text"><span class="brand__name">Pontos de Gira</span><span class="brand__tag">Pontos cantados</span></span>
+      </a>
+      <button class="btn btn--icon btn--side sidebar__close" type="button" data-action="close-drawer" aria-label="Fechar menu"><svg class="ico"><use href="#i-x"/></svg></button>
+    </div>
+
+    <nav class="sidebar__nav" id="nav" aria-label="Navegar por categoria"></nav>
+    <div class="sidebar__foot" id="sideFoot"></div>
+  </aside>
+  <div class="scrim" id="scrim" data-action="close-drawer"></div>
+
+  <!-- ============ Coluna principal ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn--icon topbar__menu" type="button" data-action="open-drawer" aria-label="Abrir categorias" aria-controls="sidebar"><svg class="ico"><use href="#i-menu"/></svg></button>
+      <a class="brand brand--top" href="#/" aria-label="Pontos de Gira">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9"/>
+          <path d="M11 6q14 10 0 20M11 6v20" fill="none" stroke="#C9E0A4" stroke-width="1.5" stroke-linecap="round"/><path d="M4 16h23M27 16l-4-3M27 16l-4 3" fill="none" stroke="#C9E0A4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 5c3.5 1.6 4.4 4.4 1.6 6.6-3.4-1.5-4.2-4.3-1.6-6.6Z" fill="#8FB863"/>
+        </svg>
+        <span class="brand__name">Pontos de Gira</span>
+      </a>
+
+      <form class="search" role="search" id="searchForm">
+        <label class="sr-only" for="q">Buscar pontos por título ou trecho da letra</label>
+        <svg class="ico search__ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" class="search__input" type="search" placeholder="Buscar por título ou trecho da letra" autocomplete="off" enterkeyhint="search">
+        <button class="search__clear" type="button" id="clearQ" data-action="clear-q" aria-label="Limpar busca" hidden><svg class="ico"><use href="#i-x"/></svg></button>
+      </form>
+
+      <div class="topbar__end">
+        <button class="btn btn--ghost btn--submit" type="button" data-action="open-submit"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg><span>Enviar ponto</span></button>
+        <span class="count-pill" title="Pontos no acervo"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><strong id="countPill">0</strong> pontos</span>
+        <button class="btn btn--icon" type="button" data-action="theme" aria-label="Alternar entre tema claro e escuro"><svg class="ico"><use id="themeIco" href="#i-moon"/></svg></button>
+        
+      </div>
+    </header>
+
+    <main id="conteudo" class="content"><div id="view"></div></main>
+
+    <footer class="footer container">
+      <p><strong>Pontos de Gira</strong> · acervo digital de pontos cantados de Umbanda.</p>
+      <p>Axé, saravá e laroiê.</p>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ Enviar um ponto (vira Pull Request no GitHub) ============ -->
+<dialog class="dlg dlg--wide" id="submitDlg" aria-labelledby="subTitle">
+  <div class="dlg__panel">
+    <button class="btn btn--icon dlg__x" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+
+    <form id="subForm" class="dlg__panel" style="padding:0" novalidate>
+      <p class="eyebrow">Contribua com o acervo</p>
+      <h2 class="dlg__title" id="subTitle">Enviar um ponto</h2>
+      <p class="dlg__lead">Preencha os dados e a letra. Ao final, você abre o envio no GitHub como um Pull Request, que será revisado antes de entrar no site.</p>
+
+      <div class="field"><label for="s-titulo">Título do ponto</label><input id="s-titulo" name="titulo" maxlength="140" required autocomplete="off"></div>
+
+      <div class="field--row field">
+        <div><label for="s-cat" class="label">Categoria</label><select id="s-cat" name="categoria" required></select></div>
+        <div><label for="s-sub" class="label">Subcategoria <span class="opt">(opcional)</span></label><select id="s-sub" name="sub"></select></div>
+      </div>
+      <div class="field--row field">
+        <div><label for="s-toque" class="label">Toque <span class="opt">(opcional)</span></label>
+          <select id="s-toque" name="toque"><option value="">Não sei</option><option>Ijexá</option><option>Congo</option><option>Samba</option><option>Nagô</option><option>Barravento</option></select></div>
+        <div><label for="s-tipo" class="label">Tipo <span class="opt">(opcional)</span></label>
+          <select id="s-tipo" name="tipo"><option value="">Não sei</option><option>Chamada</option><option>Subida</option><option>Sustentação</option></select></div>
+      </div>
+
+      <div class="field"><label for="s-letra">Letra</label>
+        <textarea id="s-letra" name="letra" maxlength="3000" required placeholder="Digite um verso por linha. Deixe uma linha em branco entre as estrofes."></textarea>
+        <span class="hint" id="s-count">0 / 3000</span></div>
+
+      <div class="field"><label for="s-audio">Link do áudio <span class="opt">(YouTube, opcional)</span></label>
+        <input id="s-audio" name="audio" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></div>
+
+      <div class="field--row field">
+        <div><label for="s-autor" class="label">Autoria do ponto <span class="opt">(opcional)</span></label><input id="s-autor" name="autor" autocomplete="off"></div>
+        <div><label for="s-por" class="label">Seu nome ou @ no GitHub <span class="opt">(opcional)</span></label><input id="s-por" name="enviado_por" autocomplete="name"></div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="s-direitos" name="direitos" required><span>Confirmo que esta letra é de minha autoria ou que posso compartilhá-la, e que ela respeita a tradição e as pessoas.</span></label>
+
+      <p class="notice notice--warn" id="subWarn" hidden></p>
+      <p class="notice notice--err" id="subErr" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-pr"/></svg> Preparar envio</button>
+    </form>
+
+    <div id="subDone" class="dlg__panel" style="padding:0" hidden>
+      <p class="eyebrow">Quase lá</p>
+      <h2 class="dlg__title">Envie pelo GitHub</h2>
+      <ol class="steps">
+        <li>Clique em <strong>Continuar no GitHub</strong>. O arquivo do seu ponto já vem preenchido.</li>
+        <li>Entre na sua conta do GitHub, se pedir, e clique em <strong>Commit changes</strong> ou <strong>Propose new file</strong>.</li>
+        <li>Clique em <strong>Create pull request</strong>. Depois da revisão, seu ponto entra no site.</li>
+      </ol>
+      <p class="notice notice--warn" id="subSetup" hidden></p>
+      <p class="notice notice--warn" id="subLong" hidden></p>
+      <div class="field"><span class="label">Arquivo que será enviado</span><pre class="codebox" id="subPreview"></pre></div>
+      <a class="btn btn--primary btn--block" id="subGo" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg> Continuar no GitHub</a>
+      <div class="field--row field">
+        <button class="btn btn--ghost btn--block" type="button" id="subCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copiar arquivo</button>
+        <button class="btn btn--ghost btn--block" type="button" id="subBack"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Editar</button>
+      </div>
+      <p class="dlg__fine">Você precisa de uma conta gratuita no GitHub. Nada é enviado antes de você confirmar lá.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- ============ Sugerir link de vídeo para um ponto já publicado ============ -->
+<dialog class="dlg" id="linkDlg" aria-labelledby="linkTitle">
+  <div class="dlg__panel">
+    <button class="btn btn--icon dlg__x" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-x"/></svg></button>
+    <form id="linkForm" novalidate>
+      <p class="eyebrow">Sugerir link</p>
+      <h2 class="dlg__title" id="linkTitle">Link de vídeo</h2>
+      <p class="dlg__lead" id="linkPonto"></p>
+      <div class="field"><label for="l-url">Link do vídeo ou áudio</label>
+        <input id="l-url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" required>
+        <span class="hint">YouTube, Spotify, Google Drive, TikTok ou Instagram.</span></div>
+      <div class="field"><label for="l-por">Seu nome ou @ no GitHub <span class="opt">(opcional)</span></label><input id="l-por" autocomplete="name"></div>
+      <p class="notice notice--err" id="linkErr" role="alert" hidden></p>
+      <button class="btn btn--primary btn--block" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-pr"/></svg> Preparar envio</button>
+    </form>
+    <div id="linkDone" hidden>
+      <p class="eyebrow">Quase lá</p>
+      <h2 class="dlg__title">Envie pelo GitHub</h2>
+      <ol class="steps">
+        <li>Clique em <strong>Continuar no GitHub</strong>. O arquivo já vem preenchido.</li>
+        <li>Entre na sua conta do GitHub, se pedir, e confirme com <strong>Propose new file</strong>.</li>
+        <li>Clique em <strong>Create pull request</strong>. Depois da revisão, o link aparece no ponto.</li>
+      </ol>
+      <p class="notice notice--warn" id="linkSetup" hidden></p>
+      <div class="field"><span class="label">Arquivo que será enviado</span><pre class="codebox" id="linkPreview"></pre></div>
+      <a class="btn btn--primary btn--block" id="linkGo" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg> Continuar no GitHub</a>
+      <div class="field--row field">
+        <button class="btn btn--ghost btn--block" type="button" id="linkCopy"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg> Copiar arquivo</button>
+        <button class="btn btn--ghost btn--block" type="button" id="linkBack"><svg class="ico" aria-hidden="true"><use href="#i-arrow-left"/></svg> Editar</button>
+      </div>
+      <p class="dlg__fine">Você precisa de uma conta gratuita no GitHub. Nada é enviado antes de você confirmar lá.</p>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/util.js"></script>
+<script src="js/model.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/submit.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
