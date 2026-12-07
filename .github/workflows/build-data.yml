@@ -1,0 +1,23 @@
+name: Atualizar dados do site
+# Quando um Pull Request de contribuição (ou qualquer mudança em data/) entra na main,
+# regenera js/data.js para o ponto novo aparecer no site.
+on:
+  push:
+    branches: [main]
+    paths: ['contribuicoes/**', 'data/**', 'scripts/**']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/build-data.mjs
+      - name: Publicar js/data.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data.js
+          git diff --cached --quiet || (git commit -m "Atualiza dados do site" && git push)
